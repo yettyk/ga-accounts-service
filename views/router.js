@@ -1,17 +1,15 @@
-import express from "express"; // we need the express package because that provides the router object
+import express from "express";
+import accountsController from "../controllers/accountsController.js";
 
-const Router = express.Router(); // create a new router object
+const Router = express.Router();
 
-Router.route("/accounts") // define an endpoint for ".accounts"
-  .get((req, res) => { // tell it what to do when a user sends a GET request to /accounts
-    res.send(
-      "🤖 Accounts Route with GET method - this endpoint will get all of the accounts from the database"
-    );
-  })
-  .post((req, res) => { // tell it what to do when a user sends a POST request to /accounts
-    res.send(
-      "🤖 Accounts Route with POST method - this endpoint will create a new account in the database"
-    );
-  });
+Router.route("/accounts")
+  .get(accountsController.getAllAccounts)
+  .post(accountsController.createAccount);
+
+Router.route("/accounts/:id")
+  .get(accountsController.getAccountById)
+  .put(accountsController.updateAccountById)
+  .delete(accountsController.deleteAccountById);
 
 export default Router;
